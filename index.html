@@ -40,10 +40,11 @@
       <form action="https://formspree.io/f/mzerwqqk" method="POST" id="registration">
         <label>
           Full name
-          <input name="name" autocomplete="name" maxlength="100" placeholder="Enter Your Full Name.," required>
+          <input name="name" autocomplete="name" maxlength="100"
+                 placeholder="Enter Your Full Name.," required>
         </label>
 
-         <label>
+        <label>
           Mobile number
           <input name="mobile" type="tel" autocomplete="tel-national"
                  pattern="[6-9][0-9]{9}"
@@ -56,8 +57,7 @@
                  maxlength="254" placeholder="Enter Your Email Address.." required>
         </label>
 
-
-         <label>
+        <label>
           State
           <input name="state" autocomplete="address-level1"
                  maxlength="100" placeholder="Enter Your State.." required>
@@ -69,13 +69,12 @@
                  maxlength="100" placeholder="Enter Your City.." required>
         </label>
 
-    
-
         <div class="address">
           <label>
             Full address
             <textarea name="address" autocomplete="street-address"
-                      rows="3" maxlength="300" placeholder="Enter Your Full Address.." required></textarea>
+                      rows="3" maxlength="300"
+                      placeholder="Enter Your Full Address.." required></textarea>
           </label>
 
           <label>
@@ -86,15 +85,23 @@
           </label>
         </div>
 
-
         <label for="service">Select a service</label>
+        <select id="service" name="service" required>
+          <option value="" disabled selected>Choose an option</option>
+          <option value="Advertising">Advertising</option>
+          <option value="Reporter Registration">Reporter Registration</option>
+          <option value="Sabhasad">Sabhasad (सभासद)</option>
+        </select>
 
-<select id="service" name="service" required>
-  <option value="" disabled selected>Choose an option</option>
-  <option value="Advertising">Advertising</option>
-  <option value="Reporter Registration">Reporter Registration</option>
-  <option value="Sabhasad">Sabhasad (सभासद)</option>
-</select>
+        <div id="advertising-package" hidden>
+          <label for="package">Select an advertising package</label>
+          <select id="package" name="package" disabled>
+            <option value="" disabled selected>Choose a package</option>
+            <option value="basic" data-amount="₹3,500">Basic — ₹3,500/month</option>
+            <option value="advance" data-amount="₹7,000">Advance — ₹7,000/month</option>
+            <option value="premium" data-amount="₹15,000">Premium — ₹15,000/month</option>
+          </select>
+        </div>
 
         <p class="small">
           We use these details to process your registration and
@@ -110,7 +117,7 @@
           Check your email address before continuing. On the live form,
           the confirmation will go to this address.
         </p>
-        <button type="button" id="pay">Pay ₹3,500</button>
+        <button type="button" id="pay">Pay with UPI</button>
         <button class="secondary" type="button" id="back">
           Edit details
         </button>
@@ -131,13 +138,14 @@
     <h2 id="qr-title">Pay with UPI</h2>
 
     <div class="payment-summary">
-      <span>Reporter registration fee</span>
-      <strong>₹3,500</strong>
+      <span id="qr-fee-label">Registration fee</span>
+      <strong id="qr-amount">₹3,500</strong>
     </div>
 
     <p class="small preview-note">
-      Registration and UPI payments are open. Scan the QR code to pay
-then enter your UTR number and submit the form Our team will verify your paymen
+      Registration and UPI payments are open. Scan the QR code to pay,
+      then enter your UTR number and submit the form.
+      Our team will verify your payment.
     </p>
 
     <figure class="phonepe-card">
@@ -145,16 +153,15 @@ then enter your UTR number and submit the form Our team will verify your paymen
         <strong>PhonePe accepted here</strong><br>
         Scan in your UPI app
       </figcaption>
-      <img src="Phonepeqrsir.jpeg"
-           alt="PhonePe payment QR for the ₹3,500 registration fee">
+      <img src="Phonepeqrsir.jpeg" alt="PhonePe UPI payment QR">
     </figure>
 
     <div class="payment-guidance">
       <strong>Check your payment details</strong>
       <p>
-        Confirm the recipient and ₹3,500 in your UPI app before
-        authorizing payment. Enter your UPI PIN only in your payment app.
-        Krantisatta will never ask for your PIN or OTP.
+        Confirm the recipient and the amount shown above in your UPI app
+        before authorizing payment. Enter your UPI PIN only in your
+        payment app. Krantisatta will never ask for your PIN or OTP.
       </p>
     </div>
 
@@ -208,7 +215,36 @@ then enter your UTR number and submit the form Our team will verify your paymen
     <div class="footer-bottom">© 2026 Krantisatta News Network</div>
   </footer>
 
+  <script>
+    (() => {
+      const serviceSelect = document.querySelector('#service');
+      const packageField = document.querySelector('#advertising-package');
+      const packageSelect = document.querySelector('#package');
+      const feeLabel = document.querySelector('#qr-fee-label');
+      const amountText = document.querySelector('#qr-amount');
 
- <script src="script.js"></script> 
+      function updatePaymentAmount() {
+        const isAdvertising = serviceSelect.value === 'Advertising';
+
+        packageField.hidden = !isAdvertising;
+        packageSelect.disabled = !isAdvertising;
+        packageSelect.required = isAdvertising;
+
+        const selectedOption = packageSelect.selectedOptions[0];
+        const packageAmount = selectedOption?.dataset.amount ?? '';
+
+        feeLabel.textContent = isAdvertising
+          ? 'Monthly advertising fee'
+          : 'Registration fee';
+
+        amountText.textContent = isAdvertising ? packageAmount : '₹3,500';
+      }
+
+      serviceSelect.addEventListener('change', updatePaymentAmount);
+      packageSelect.addEventListener('change', updatePaymentAmount);
+      window.addEventListener('pageshow', updatePaymentAmount);
+      updatePaymentAmount();
+    })();
+  </script>
 </body>
 </html>
