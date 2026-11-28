@@ -442,18 +442,13 @@ label[for="service"] {
 }
 
 /* Ads Plan Dropdown */ 
-
-#advertising-package {
-  margin-top: 16px;
-}
-
-#advertising-package label {
+#registration #advertising-package label {
   display: block;
   margin-bottom: 6px;
   font-weight: 600;
 }
 
-#package {
+#registration #advertising-package select#package {
   display: block;
   width: 100%;
   min-height: 48px;
@@ -463,17 +458,16 @@ label[for="service"] {
   border-radius: 8px;
   background-color: #fff;
   color: #211a18;
-  font-family: inherit;
-  font-size: 1rem;
+  font: inherit;
+  appearance: auto;
   cursor: pointer;
 }
 
-#package:focus-visible {
+#registration #advertising-package select#package:focus {
   border-color: #2563eb;
   outline: 2px solid #2563eb;
   outline-offset: 2px;
 }
-
 /* Mobile layout */
 
 @media (max-width: 720px) {
