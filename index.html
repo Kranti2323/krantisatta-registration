@@ -6,12 +6,15 @@
   <title>Reporter Registration | Krantisatta News Network</title>
   <link rel="icon" type="image/png" href="penfevicon.png">
   <link rel="stylesheet" href="style.css">
+
   <style>
     #advertising-plans[hidden],
-    #advertising-package[hidden] {
+    #advertising-package[hidden],
+    #sabhasad-benefits[hidden] {
       display: none;
     }
   </style>
+
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -38,6 +41,35 @@
         After submitting your payment reference on the live form,
         allow up to 24 hours for an email update.
       </p>
+
+      <section id="sabhasad-benefits" class="ad-packages"
+               aria-labelledby="sabhasad-benefits-title" hidden>
+        <h2 id="sabhasad-benefits-title">Sabhasad Benefits</h2>
+
+        <article class="ad-package">
+          <h3><span aria-hidden="true">⌚</span> Premium Watch</h3>
+          <p>One Krantisatta premium watch.</p>
+        </article>
+
+        <article class="ad-package">
+          <h3><span aria-hidden="true">📰</span> One Personal Ad Per Year</h3>
+          <p>Choose a birthday, wedding, or tribute advertisement.</p>
+        </article>
+
+        <article class="ad-package">
+          <h3><span aria-hidden="true">💰</span> Annual Member Distribution</h3>
+          <p>10% of the company’s annual turnover is shared among members.</p>
+        </article>
+
+        <article class="ad-package">
+          <h3><span aria-hidden="true">🤝</span> Separate Member Welfare Fund</h3>
+          <p>
+            A separate 10% of the company’s annual turnover is set aside
+            to help eligible members with hospital expenses, accidents,
+            weddings, and other needs.
+          </p>
+        </article>
+      </section>
 
       <section id="advertising-plans" class="ad-packages"
                aria-labelledby="ad-packages-title" hidden>
@@ -265,6 +297,7 @@
     (() => {
       const serviceSelect = document.querySelector('#service');
       const advertisingPlans = document.querySelector('#advertising-plans');
+      const sabhasadBenefits = document.querySelector('#sabhasad-benefits');
       const packageField = document.querySelector('#advertising-package');
       const packageSelect = document.querySelector('#package');
       const feeLabel = document.querySelector('#qr-fee-label');
@@ -273,6 +306,7 @@
       function updatePaymentAmount() {
         const isAdvertising = serviceSelect.value === 'Advertising';
 
+        sabhasadBenefits.hidden = serviceSelect.value !== 'Sabhasad';
         advertisingPlans.hidden = !isAdvertising;
         packageField.hidden = !isAdvertising;
         packageSelect.disabled = !isAdvertising;
