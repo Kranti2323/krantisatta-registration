@@ -32,9 +32,9 @@
       <h1>Krantisatta<br>Registration</h1>
       <p>Apply to report local stories for Krantisatta News Network.</p>
 
-      <div class="fee">
-        <span>Registration fee</span>
-        <strong>₹3,500</strong>
+      <div class="fee" aria-live="polite">
+        <span id="service-fee-label">Registration fee</span>
+        <strong id="service-fee-amount">₹3,500</strong>
       </div>
 
       <p class="small">
@@ -125,7 +125,7 @@
         <label>
           Full name
           <input name="name" autocomplete="name" maxlength="100"
-                 placeholder="Enter Your Full Name.," required>
+                 placeholder="Enter your full name" required>
         </label>
 
         <label>
@@ -138,19 +138,19 @@
         <label>
           Email address
           <input name="email" type="email" autocomplete="email"
-                 maxlength="254" placeholder="Enter Your Email Address.." required>
+                 maxlength="254" placeholder="Enter your email address" required>
         </label>
 
         <label>
           State
           <input name="state" autocomplete="address-level1"
-                 maxlength="100" placeholder="Enter Your State.." required>
+                 maxlength="100" placeholder="Enter your state" required>
         </label>
 
         <label>
           City
           <input name="city" autocomplete="address-level2"
-                 maxlength="100" placeholder="Enter Your City.." required>
+                 maxlength="100" placeholder="Enter your city" required>
         </label>
 
         <div class="address">
@@ -158,7 +158,7 @@
             Full address
             <textarea name="address" autocomplete="street-address"
                       rows="3" maxlength="300"
-                      placeholder="Enter Your Full Address.." required></textarea>
+                      placeholder="Enter your full address" required></textarea>
           </label>
 
           <label>
@@ -300,26 +300,42 @@
       const sabhasadBenefits = document.querySelector('#sabhasad-benefits');
       const packageField = document.querySelector('#advertising-package');
       const packageSelect = document.querySelector('#package');
-      const feeLabel = document.querySelector('#qr-fee-label');
-      const amountText = document.querySelector('#qr-amount');
+
+      const serviceFeeLabel = document.querySelector('#service-fee-label');
+      const serviceFeeAmount = document.querySelector('#service-fee-amount');
+      const qrFeeLabel = document.querySelector('#qr-fee-label');
+      const qrAmount = document.querySelector('#qr-amount');
 
       function updatePaymentAmount() {
-        const isAdvertising = serviceSelect.value === 'Advertising';
+        const service = serviceSelect.value;
+        const isAdvertising = service === 'Advertising';
+        const isSabhasad = service === 'Sabhasad';
 
-        sabhasadBenefits.hidden = serviceSelect.value !== 'Sabhasad';
+        sabhasadBenefits.hidden = !isSabhasad;
         advertisingPlans.hidden = !isAdvertising;
         packageField.hidden = !isAdvertising;
         packageSelect.disabled = !isAdvertising;
         packageSelect.required = isAdvertising;
 
-        const selectedOption = packageSelect.selectedOptions[0];
-        const packageAmount = selectedOption?.dataset.amount ?? '';
+        let label = 'Registration fee';
+        let displayAmount = '₹3,500';
+        let paymentAmount = '₹3,500';
 
-        feeLabel.textContent = isAdvertising
-          ? 'Monthly advertising fee'
-          : 'Registration fee';
+        if (isAdvertising) {
+          label = 'Monthly advertising fee';
+          displayAmount = 'As per plan';
+          paymentAmount = packageSelect.selectedOptions[0]?.dataset.amount
+            ?? 'Select a package';
+        } else if (isSabhasad) {
+          label = 'Annual Sabhasad membership fee';
+          displayAmount = '₹1,350';
+          paymentAmount = '₹1,350';
+        }
 
-        amountText.textContent = isAdvertising ? packageAmount : '₹3,500';
+        serviceFeeLabel.textContent = label;
+        serviceFeeAmount.textContent = displayAmount;
+        qrFeeLabel.textContent = label;
+        qrAmount.textContent = paymentAmount;
       }
 
       serviceSelect.addEventListener('change', updatePaymentAmount);
