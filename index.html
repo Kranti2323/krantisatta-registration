@@ -236,6 +236,8 @@
       <img src="Phonepeqrsir.jpeg" alt="PhonePe UPI payment QR">
     </figure>
 
+    <p><a id="upi-payment-link" hidden>Open UPI app</a></p>
+
     <div class="payment-guidance">
       <strong>Check your payment details</strong>
       <p>
@@ -305,6 +307,8 @@
       const serviceFeeAmount = document.querySelector('#service-fee-amount');
       const qrFeeLabel = document.querySelector('#qr-fee-label');
       const qrAmount = document.querySelector('#qr-amount');
+      const upiLink = document.querySelector('#upi-payment-link');
+      const upiId = '8888950026-2@ibl';
 
       function updatePaymentAmount() {
         const service = serviceSelect.value;
@@ -336,6 +340,24 @@
         serviceFeeAmount.textContent = displayAmount;
         qrFeeLabel.textContent = label;
         qrAmount.textContent = paymentAmount;
+
+        if (!service || (isAdvertising && !packageSelect.value)) {
+          upiLink.hidden = true;
+          upiLink.removeAttribute('href');
+          return;
+        }
+
+        const amount = paymentAmount.replace(/[₹,]/g, '');
+        const params = new URLSearchParams({
+          pa: upiId,
+          pn: 'Krantisatta News Network',
+          am: amount,
+          cu: 'INR',
+          tn: service,
+        });
+
+        upiLink.href = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
+        upiLink.hidden = false;
       }
 
       serviceSelect.addEventListener('change', updatePaymentAmount);
