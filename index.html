@@ -6,16 +6,47 @@
   <title>Reporter Registration | Krantisatta News Network</title>
   <link rel="icon" type="image/png" href="penfevicon.png">
   <link rel="stylesheet" href="style.css">
-
+  <script defer src="script.js"></script>
   <style>
     #advertising-plans[hidden],
     #advertising-package[hidden],
-    #sabhasad-benefits[hidden] {
+    #sabhasad-benefits[hidden],
+    #upi-options[hidden] {
       display: none;
     }
-  </style>
 
-  <script defer src="script.js"></script>
+    .upi-payment-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #522b82;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .upi-payment-button:hover {
+      background: #3d1d65;
+      color: #fff;
+    }
+
+    .upi-payment-button:focus-visible {
+      outline: 3px solid #522b82;
+      outline-offset: 3px;
+    }
+
+    .upi-payment-icon {
+      padding: 3px 6px;
+      border-radius: 4px;
+      background: #fff;
+      color: #341858;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -131,8 +162,7 @@
         <label>
           Mobile number
           <input name="mobile" type="tel" autocomplete="tel-national"
-                 pattern="[6-9][0-9]{9}"
-                 placeholder="10-digit mobile number" required>
+                 pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
         </label>
 
         <label>
@@ -236,7 +266,26 @@
       <img src="Phonepeqrsir.jpeg" alt="PhonePe UPI payment QR">
     </figure>
 
-    <p><a id="upi-payment-link" hidden>Open UPI app</a></p>
+    <section id="upi-options" hidden>
+      <p>
+        <a id="upi-payment-link" class="upi-payment-button">
+          <span class="upi-payment-icon" aria-hidden="true">UPI ▸</span>
+          Open UPI app
+        </a>
+      </p>
+
+      <p class="small">
+        If the link does not open an app, open your UPI app on your phone
+        and choose Pay to UPI ID. Use the ID below and enter the amount shown above.
+      </p>
+
+      <label>
+        UPI ID
+        <input id="upi-id" type="text" value="8888950026-2@ibl" readonly>
+      </label>
+      <button type="button" class="secondary" id="copy-upi-id">Copy UPI ID</button>
+      <p class="small" id="upi-copy-status" role="status"></p>
+    </section>
 
     <div class="payment-guidance">
       <strong>Check your payment details</strong>
@@ -308,7 +357,20 @@
       const qrFeeLabel = document.querySelector('#qr-fee-label');
       const qrAmount = document.querySelector('#qr-amount');
       const upiLink = document.querySelector('#upi-payment-link');
-      const upiId = '8888950026-2@ibl';
+      const upiOptions = document.querySelector('#upi-options');
+      const upiId = document.querySelector('#upi-id');
+      const copyStatus = document.querySelector('#upi-copy-status');
+
+      document.querySelector('#copy-upi-id').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(upiId.value);
+          copyStatus.textContent = 'UPI ID copied.';
+        } catch {
+          upiId.focus();
+          upiId.select();
+          copyStatus.textContent = 'UPI ID selected. Copy it from the field above.';
+        }
+      });
 
       function updatePaymentAmount() {
         const service = serviceSelect.value;
@@ -342,14 +404,14 @@
         qrAmount.textContent = paymentAmount;
 
         if (!service || (isAdvertising && !packageSelect.value)) {
-          upiLink.hidden = true;
+          upiOptions.hidden = true;
           upiLink.removeAttribute('href');
           return;
         }
 
         const amount = paymentAmount.replace(/[₹,]/g, '');
         const params = new URLSearchParams({
-          pa: upiId,
+          pa: upiId.value,
           pn: 'Krantisatta News Network',
           am: amount,
           cu: 'INR',
@@ -357,7 +419,7 @@
         });
 
         upiLink.href = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
-        upiLink.hidden = false;
+        upiOptions.hidden = false;
       }
 
       serviceSelect.addEventListener('change', updatePaymentAmount);
