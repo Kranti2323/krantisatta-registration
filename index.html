@@ -1,9 +1,12 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reporter Registration | Krantisatta News Network</title>
+
+  <title>Registration | Krantisatta News Network</title>
+
   <link rel="icon" type="image/png" href="penfevicon.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
@@ -11,46 +14,47 @@
   <style>
     #advertising-plans[hidden],
     #advertising-package[hidden],
-    #sabhasad-benefits[hidden],
-    #upi-options[hidden] {
-      display: none;
+    #sabhasad-member-field[hidden],
+    #sabhasad-benefits[hidden] {
+      display: none !important;
     }
 
-    .upi-payment-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 8px 16px;
+    #member-number {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #c5b5ad;
       border-radius: 8px;
-      background: #522b82;
-      color: #fff;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .upi-payment-button:hover {
-      background: #3d1d65;
-      color: #fff;
-    }
-
-    .upi-payment-button:focus-visible {
-      outline: 3px solid #522b82;
-      outline-offset: 3px;
-    }
-
-    .upi-payment-icon {
-      padding: 3px 6px;
-      border-radius: 4px;
+      font-size: 16px;
+      box-sizing: border-box;
       background: #fff;
-      color: #341858;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-family: inherit;
+    }
+
+    #member-number:focus {
+      outline: 2px solid #781827;
+      border-color: #781827;
+    }
+
+    #sabhasad-member-field {
+      margin: 15px 0;
+    }
+
+    #sabhasad-member-field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    #member-number-help {
+      font-size: 13px;
+      margin-top: 6px;
+      color: #666;
     }
   </style>
 </head>
 
 <body>
+
   <header class="site-header">
     <a href="https://krantisatta.com">
       <img src="logokrantinews.png" alt="Krantisatta News Weekly">
@@ -62,8 +66,11 @@
   </header>
 
   <main>
+
     <section class="intro">
+
       <h1>Krantisatta<br>Registration</h1>
+
       <p>Apply to report local stories for Krantisatta News Network.</p>
 
       <div class="fee" aria-live="polite">
@@ -76,148 +83,311 @@
         allow up to 24 hours for an email update.
       </p>
 
-      <section id="sabhasad-benefits" class="ad-packages"
-               aria-labelledby="sabhasad-benefits-title" hidden>
-        <h2 id="sabhasad-benefits-title">Sabhasad Benefits</h2>
+      <!-- Sabhasad Benefits -->
+
+      <section id="sabhasad-benefits"
+               class="ad-packages"
+               aria-labelledby="sabhasad-benefits-title"
+               hidden>
+
+        <h2 id="sabhasad-benefits-title">
+          Sabhasad Benefits
+        </h2>
 
         <article class="ad-package">
-          <h3><span aria-hidden="true">⌚</span> Premium Watch</h3>
+          <h3>⌚ Premium Watch</h3>
           <p>One Krantisatta premium watch.</p>
         </article>
 
         <article class="ad-package">
-          <h3><span aria-hidden="true">📰</span> One Personal Ad Per Year</h3>
-          <p>Choose a birthday, wedding, or tribute advertisement.</p>
-        </article>
-
-        <article class="ad-package">
-          <h3><span aria-hidden="true">💰</span> Annual Member Distribution</h3>
-          <p>10% of the company’s annual turnover is shared among members.</p>
-        </article>
-
-        <article class="ad-package">
-          <h3><span aria-hidden="true">🤝</span> Separate Member Welfare Fund</h3>
+          <h3>📰 One Personal Ad Per Year</h3>
           <p>
-            A separate 10% of the company’s annual turnover is set aside
-            to help eligible members with hospital expenses, accidents,
-            weddings, and other needs.
+            Choose a birthday, wedding, or tribute advertisement.
           </p>
         </article>
-      </section>
-
-      <section id="advertising-plans" class="ad-packages"
-               aria-labelledby="ad-packages-title" hidden>
-        <h2 id="ad-packages-title">Advertising Packages</h2>
 
         <article class="ad-package">
+          <h3>💰 Annual Member Distribution</h3>
+          <p>
+            Proposed distribution of 10% of the company's annual
+            turnover among eligible members, subject to membership terms.
+          </p>
+        </article>
+
+        <article class="ad-package">
+          <h3>🤝 Separate Member Welfare Fund</h3>
+          <p>
+            A proposed separate fund of 10% of the company's
+            annual turnover to help eligible members with hospital
+            expenses, accidents, weddings and other needs,
+            subject to approved welfare fund rules.
+          </p>
+        </article>
+
+      </section>
+
+      <!-- Advertising Packages -->
+
+      <section id="advertising-plans"
+               class="ad-packages"
+               aria-labelledby="ad-packages-title"
+               hidden>
+
+        <h2 id="ad-packages-title">
+          Advertising Packages
+        </h2>
+
+        <article class="ad-package">
+
           <div class="ad-package-header">
             <h3>Basic Package</h3>
-            <p class="ad-package-price">₹3,500 <span>/ month</span></p>
+
+            <p class="ad-package-price">
+              ₹3,500 <span>/ month</span>
+            </p>
           </div>
+
           <ul>
             <li>Ad creation and publishing on Krantisatta Live</li>
             <li>Promotion through the Krantisatta network</li>
             <li>E-paper shared on WhatsApp</li>
           </ul>
+
         </article>
 
         <article class="ad-package">
+
           <div class="ad-package-header">
             <h3>Advance Package</h3>
-            <p class="ad-package-price">₹7,000 <span>/ month</span></p>
+
+            <p class="ad-package-price">
+              ₹7,000 <span>/ month</span>
+            </p>
           </div>
+
           <ul>
             <li>Ad creation and publishing on Krantisatta Live</li>
-            <li>Meta promotion with a minimum of 50,000 views</li>
+            <li>Meta promotion targeting 50,000 views</li>
           </ul>
+
         </article>
 
         <article class="ad-package">
+
           <div class="ad-package-header">
             <h3>Premium Package</h3>
-            <p class="ad-package-price">₹15,000 <span>/ month</span></p>
+
+            <p class="ad-package-price">
+              ₹15,000 <span>/ month</span>
+            </p>
           </div>
+
           <ul>
             <li>Google Ads campaign</li>
-            <li>Meta promotion with 1.25–1.5 lakh views</li>
+            <li>Meta promotion targeting 1.25–1.5 lakh views</li>
             <li>Ad publishing on Krantisatta Live</li>
           </ul>
+
         </article>
 
         <p class="ad-packages-note">
           <strong>Above 2 lakh views:</strong>
           ₹5,000 extra for every additional 50,000 views.
         </p>
+
       </section>
+
     </section>
 
+    <!-- Registration Form -->
+
     <section class="card" aria-labelledby="title">
-      <p class="small">Private preview. Use sample details.</p>
+
       <h2 id="title">Your details</h2>
 
-      <form action="https://formspree.io/f/mzerwqqk" method="POST" id="registration">
+      <form action="https://formspree.io/f/mzerwqqk"
+            method="POST"
+            id="registration">
+
         <label>
           Full name
-          <input name="name" autocomplete="name" maxlength="100"
-                 placeholder="Enter your full name" required>
+
+          <input
+            name="name"
+            autocomplete="name"
+            maxlength="100"
+            placeholder="Enter your full name"
+            required
+          >
         </label>
 
         <label>
           Mobile number
-          <input name="mobile" type="tel" autocomplete="tel-national"
-                 pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+
+          <input
+            name="mobile"
+            type="tel"
+            autocomplete="tel-national"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            placeholder="10-digit mobile number"
+            required
+          >
         </label>
 
         <label>
           Email address
-          <input name="email" type="email" autocomplete="email"
-                 maxlength="254" placeholder="Enter your email address" required>
+
+          <input
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="Enter your email address"
+            required
+          >
         </label>
 
         <label>
           State
-          <input name="state" autocomplete="address-level1"
-                 maxlength="100" placeholder="Enter your state" required>
+
+          <input
+            name="state"
+            autocomplete="address-level1"
+            maxlength="100"
+            placeholder="Enter your state"
+            required
+          >
         </label>
 
         <label>
           City
-          <input name="city" autocomplete="address-level2"
-                 maxlength="100" placeholder="Enter your city" required>
+
+          <input
+            name="city"
+            autocomplete="address-level2"
+            maxlength="100"
+            placeholder="Enter your city"
+            required
+          >
         </label>
 
         <div class="address">
+
           <label>
             Full address
-            <textarea name="address" autocomplete="street-address"
-                      rows="3" maxlength="300"
-                      placeholder="Enter your full address" required></textarea>
+
+            <textarea
+              name="address"
+              autocomplete="street-address"
+              rows="3"
+              maxlength="300"
+              placeholder="Enter your full address"
+              required
+            ></textarea>
+
           </label>
 
           <label>
             PIN code
-            <input name="pin" autocomplete="postal-code" inputmode="numeric"
-                   pattern="[1-9][0-9]{5}" maxlength="6"
-                   placeholder="6-digit PIN" required>
+
+            <input
+              name="pin"
+              autocomplete="postal-code"
+              inputmode="numeric"
+              pattern="[1-9][0-9]{5}"
+              maxlength="6"
+              placeholder="6-digit PIN"
+              required
+            >
+
           </label>
+
         </div>
 
-        <label for="service">Select a service</label>
+        <!-- Service Selection -->
+
+        <label for="service">
+          Select a service
+        </label>
+
         <select id="service" name="service" required>
-          <option value="" disabled selected>Choose an option</option>
-          <option value="Advertising">Advertising</option>
-          <option value="Reporter Registration">Reporter Registration</option>
-          <option value="Sabhasad">Sabhasad (सभासद)</option>
+
+          <option value="" disabled selected>
+            Choose an option
+          </option>
+
+          <option value="Advertising">
+            Advertising
+          </option>
+
+          <option value="Reporter Registration">
+            Reporter Registration
+          </option>
+
+          <option value="Sabhasad">
+            Sabhasad (सभासद)
+          </option>
+
         </select>
 
+        <!-- 13 Digit Sabhasad Member Number -->
+
+        <div id="sabhasad-member-field" hidden>
+
+          <label for="member-number">
+            Sabhasad Member Number *
+          </label>
+
+          <input
+            id="member-number"
+            name="member_number"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]{13}"
+            minlength="13"
+            maxlength="13"
+            autocomplete="off"
+            placeholder="Enter 13-digit member number"
+            title="Enter exactly 13 digits"
+            aria-describedby="member-number-help"
+            disabled
+          >
+
+          <p id="member-number-help">
+            Enter the 13-digit number printed on your Sabhasad card.
+          </p>
+
+        </div>
+
+        <!-- Advertising Package Dropdown -->
+
         <div id="advertising-package" hidden>
-          <label for="package">Select an advertising package</label>
+
+          <label for="package">
+            Select an advertising package
+          </label>
+
           <select id="package" name="package" disabled>
-            <option value="" disabled selected>Choose a package</option>
-            <option value="basic" data-amount="₹3,500">Basic — ₹3,500/month</option>
-            <option value="advance" data-amount="₹7,000">Advance — ₹7,000/month</option>
-            <option value="premium" data-amount="₹15,000">Premium — ₹15,000/month</option>
+
+            <option value="" disabled selected>
+              Choose a package
+            </option>
+
+            <option value="basic" data-amount="₹3,500">
+              Basic — ₹3,500/month
+            </option>
+
+            <option value="advance" data-amount="₹7,000">
+              Advance — ₹7,000/month
+            </option>
+
+            <option value="premium" data-amount="₹15,000">
+              Premium — ₹15,000/month
+            </option>
+
           </select>
+
         </div>
 
         <p class="small">
@@ -225,212 +395,377 @@
           contact you about your application.
         </p>
 
-        <button type="submit">Continue to payment</button>
+        <button type="submit">
+          Continue to payment
+        </button>
+
       </form>
 
+      <!-- Payment Review -->
+
       <div id="payment" hidden>
+
         <p id="review"></p>
+
         <p class="small">
-          Check your email address before continuing. On the live form,
-          the confirmation will go to this address.
+          Check your details before continuing to payment.
         </p>
-        <button type="button" id="pay">Pay with UPI</button>
-        <button class="secondary" type="button" id="back">Edit details</button>
+
+        <button type="button" id="pay">
+          Pay via QR Code
+        </button>
+
+        <button class="secondary" type="button" id="back">
+          Edit details
+        </button>
+
       </div>
 
       <p id="status" role="status" aria-live="polite"></p>
-      <a id="restart" href="index.html" hidden>Back to registration</a>
+
+      <a id="restart" href="index.html" hidden>
+        Back to registration
+      </a>
+
     </section>
+
   </main>
 
+  <!-- QR Payment Dialog -->
+
   <dialog id="qr" aria-labelledby="qr-title">
+
     <form method="dialog">
-      <button class="secondary close" aria-label="Close payment">Close</button>
+
+      <button class="secondary close"
+              aria-label="Close payment">
+        Close
+      </button>
+
     </form>
 
-    <h2 id="qr-title">Pay with UPI</h2>
+    <h2 id="qr-title">
+      Scan QR to Pay
+    </h2>
 
     <div class="payment-summary">
-      <span id="qr-fee-label">Registration fee</span>
-      <strong id="qr-amount">₹3,500</strong>
+
+      <span id="qr-fee-label">
+        Registration fee
+      </span>
+
+      <strong id="qr-amount">
+        ₹3,500
+      </strong>
+
     </div>
 
     <p class="small preview-note">
-      Registration and UPI payments are open. Scan the QR code to pay,
-      then enter your UTR number and submit the form.
-      Our team will verify your payment.
+
+      Scan the QR code to pay the amount shown above.
+      After completing your payment, enter your UTR number
+      and submit the form.
+
     </p>
+
+    <!-- PhonePe QR Code -->
 
     <figure class="phonepe-card">
+
       <figcaption>
-        <strong>PhonePe accepted here</strong><br>
-        Scan in your UPI app
+        <strong>PhonePe accepted here</strong>
+        <br>
+        Scan using your payment app
       </figcaption>
-      <img src="Phonepeqrsir.jpeg" alt="PhonePe UPI payment QR">
+
+      <img
+        src="Phonepeqrsir.jpeg"
+        alt="PhonePe Payment QR Code"
+      >
+
     </figure>
 
-    <section id="upi-options" hidden>
-      <p>
-        <a id="upi-payment-link" class="upi-payment-button">
-          <span class="upi-payment-icon" aria-hidden="true">UPI ▸</span>
-          Open UPI app
-        </a>
-      </p>
-
-      <p class="small">
-        If the link does not open an app, open your UPI app on your phone
-        and choose Pay to UPI ID. Use the ID below and enter the amount shown above.
-      </p>
-
-      <label>
-        UPI ID
-        <input id="upi-id" type="text" value="8888950026@ybl" readonly>
-      </label>
-
-      <button type="button" class="secondary" id="copy-upi-id">Copy UPI ID</button>
-      <p class="small" id="upi-copy-status" role="status"></p>
-    </section>
+    <!-- Payment Instructions -->
 
     <div class="payment-guidance">
-      <strong>Check your payment details</strong>
+
+      <strong>Payment Instructions</strong>
+
       <p>
-        Confirm the recipient and the amount shown above in your UPI app
-        before authorizing payment. Enter your UPI PIN only in your
-        payment app. Krantisatta will never ask for your PIN or OTP.
+        Verify the recipient and the amount before completing
+        your payment.
       </p>
+
+      <p>
+        Submit your correct UTR or transaction reference number.
+        Our team will manually verify your payment.
+      </p>
+
+      <p>
+        Never share your UPI PIN or OTP.
+      </p>
+
     </div>
 
-    <p class="small">
-      In the live form, our team will review the transaction reference
-      manually. Use a sample reference to test this preview.
-    </p>
+    <!-- UTR Submission Form -->
 
     <form id="reference">
+
       <label>
         UTR or transaction reference
-        <input name="utr" required minlength="6" maxlength="40"
-               pattern="[A-Za-z0-9\-]{6,40}" autocomplete="off">
+
+        <input
+          name="utr"
+          required
+          minlength="6"
+          maxlength="40"
+          pattern="[A-Za-z0-9\-]{6,40}"
+          autocomplete="off"
+          placeholder="Enter your UTR number"
+        >
+
       </label>
-      <button type="submit">Submit payment reference</button>
+
+      <button type="submit">
+        Submit payment reference
+      </button>
+
     </form>
 
     <p id="qr-result" role="status"></p>
+
     <p class="small">
-      Need help? Call <a href="tel:+917447447265">7447447265</a>.
+
+      Need help?
+
+      <a href="tel:+917447447265">
+        7447447265
+      </a>
+
     </p>
+
   </dialog>
 
+  <!-- Footer -->
+
   <footer class="site-footer">
+
     <div class="footer-grid">
+
       <div class="footer-brand">
+
         <a href="https://krantisatta.com">
-          <img src="krantisatta sattahit.jfif" alt="Krantisatta News Weekly">
+
+          <img
+            src="krantisatta sattahit.jfif"
+            alt="Krantisatta News Weekly"
+          >
+
         </a>
+
         <p>
-          Krantisatta News Network<br>
+          Krantisatta News Network
+          <br>
           Reporter registration across Maharashtra
         </p>
+
       </div>
 
       <nav aria-label="Network links">
+
         <h2>News network</h2>
-        <a href="https://krantisatta.com">Visit krantisatta.com</a>
-        <a href="#registration">Reporter registration</a>
+
+        <a href="https://krantisatta.com">
+          Visit krantisatta.com
+        </a>
+
+        <a href="#registration">
+          Reporter registration
+        </a>
+
       </nav>
 
       <div>
+
         <h2>Registration support</h2>
-        <a href="tel:+917447447265">Call 7447447265</a>
-        <a href="mailto:reporter@krantisatta.live">reporter@krantisatta.live</a>
+
+        <a href="tel:+917447447265">
+          Call 7447447265
+        </a>
+
+        <a href="mailto:reporter@krantisatta.live">
+          reporter@krantisatta.live
+        </a>
+
       </div>
+
     </div>
 
-    <div class="footer-bottom">© 2026 Krantisatta News Network</div>
+    <div class="footer-bottom">
+      © 2026 Krantisatta News Network
+    </div>
+
   </footer>
 
+  <!-- Dynamic Service Selection JavaScript -->
+
   <script>
+
     (() => {
-      const serviceSelect = document.querySelector('#service');
-      const advertisingPlans = document.querySelector('#advertising-plans');
-      const sabhasadBenefits = document.querySelector('#sabhasad-benefits');
-      const packageField = document.querySelector('#advertising-package');
-      const packageSelect = document.querySelector('#package');
 
-      const serviceFeeLabel = document.querySelector('#service-fee-label');
-      const serviceFeeAmount = document.querySelector('#service-fee-amount');
-      const qrFeeLabel = document.querySelector('#qr-fee-label');
-      const qrAmount = document.querySelector('#qr-amount');
-      const upiLink = document.querySelector('#upi-payment-link');
-      const upiOptions = document.querySelector('#upi-options');
-      const upiId = document.querySelector('#upi-id');
-      const copyStatus = document.querySelector('#upi-copy-status');
+      const serviceSelect =
+        document.querySelector('#service');
 
-      document.querySelector('#copy-upi-id').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(upiId.value);
-          copyStatus.textContent = 'UPI ID copied.';
-        } catch {
-          upiId.focus();
-          upiId.select();
-          copyStatus.textContent = 'UPI ID selected. Copy it from the field above.';
-        }
+      const advertisingPlans =
+        document.querySelector('#advertising-plans');
+
+      const sabhasadBenefits =
+        document.querySelector('#sabhasad-benefits');
+
+      const packageField =
+        document.querySelector('#advertising-package');
+
+      const packageSelect =
+        document.querySelector('#package');
+
+      const memberField =
+        document.querySelector('#sabhasad-member-field');
+
+      const memberNumber =
+        document.querySelector('#member-number');
+
+      const serviceFeeLabel =
+        document.querySelector('#service-fee-label');
+
+      const serviceFeeAmount =
+        document.querySelector('#service-fee-amount');
+
+      const qrFeeLabel =
+        document.querySelector('#qr-fee-label');
+
+      const qrAmount =
+        document.querySelector('#qr-amount');
+
+
+      // Allow only 13 numeric digits
+
+      memberNumber.addEventListener('input', () => {
+
+        memberNumber.value = memberNumber.value
+          .replace(/[^0-9]/g, '')
+          .slice(0, 13);
+
       });
 
+
+      // Update service and payment amount
+
       function updatePaymentAmount() {
+
         const service = serviceSelect.value;
-        const isAdvertising = service === 'Advertising';
-        const isSabhasad = service === 'Sabhasad';
+
+        const isAdvertising =
+          service === 'Advertising';
+
+        const isSabhasad =
+          service === 'Sabhasad';
+
+
+        // Show or hide Sabhasad benefits
 
         sabhasadBenefits.hidden = !isSabhasad;
+
+
+        // Show member number only for Sabhasad
+
+        memberField.hidden = !isSabhasad;
+        memberNumber.disabled = !isSabhasad;
+        memberNumber.required = isSabhasad;
+
+
+        // Show advertising packages only for Advertising
+
         advertisingPlans.hidden = !isAdvertising;
+
         packageField.hidden = !isAdvertising;
+
         packageSelect.disabled = !isAdvertising;
+
         packageSelect.required = isAdvertising;
 
+
+        // Default payment amount
+
         let label = 'Registration fee';
+
         let displayAmount = '₹3,500';
+
         let paymentAmount = '₹3,500';
 
+
+        // Advertising payment
+
         if (isAdvertising) {
+
           label = 'Monthly advertising fee';
+
           displayAmount = 'As per plan';
-          paymentAmount = packageSelect.selectedOptions[0]?.dataset.amount
+
+          paymentAmount =
+            packageSelect.selectedOptions[0]?.dataset.amount
             ?? 'Select a package';
-        } else if (isSabhasad) {
-          label = 'Annual Sabhasad membership fee';
-          displayAmount = '₹1,350';
-          paymentAmount = '₹1,350';
+
         }
+
+
+        // Sabhasad payment
+
+        else if (isSabhasad) {
+
+          label = 'Annual Sabhasad membership fee';
+
+          displayAmount = '₹1,350';
+
+          paymentAmount = '₹1,350';
+
+        }
+
+
+        // Update displayed amounts
 
         serviceFeeLabel.textContent = label;
+
         serviceFeeAmount.textContent = displayAmount;
+
         qrFeeLabel.textContent = label;
+
         qrAmount.textContent = paymentAmount;
 
-        if (!service || (isAdvertising && !packageSelect.value)) {
-          upiOptions.hidden = true;
-          upiLink.removeAttribute('href');
-          return;
-        }
-
-        const amount = paymentAmount.replace(/[₹,]/g, '');
-        const params = new URLSearchParams({
-          pa: upiId.value,
-          pn: 'Krantisatta News Network',
-          am: amount,
-          cu: 'INR',
-          tn: service,
-        });
-
-        upiLink.href = 'upi://pay?' + params.toString().replace(/\+/g, '%20');
-        upiOptions.hidden = false;
       }
 
-      serviceSelect.addEventListener('change', updatePaymentAmount);
-      packageSelect.addEventListener('change', updatePaymentAmount);
-      window.addEventListener('pageshow', updatePaymentAmount);
+
+      // Event listeners
+
+      serviceSelect.addEventListener(
+        'change',
+        updatePaymentAmount
+      );
+
+      packageSelect.addEventListener(
+        'change',
+        updatePaymentAmount
+      );
+
+      window.addEventListener(
+        'pageshow',
+        updatePaymentAmount
+      );
+
       updatePaymentAmount();
+
     })();
+
   </script>
+
 </body>
 </html>
