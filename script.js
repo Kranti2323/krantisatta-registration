@@ -1,4 +1,4 @@
-// Replace this with your deployed Express server's HTTPS address.
+// Yahan deployed Express backend ka HTTPS address daalo, bina /api ke.
 const REFERRAL_API_ORIGIN = 'https://your-referral-backend.example.com';
 
 const registrationForm = document.querySelector('#registration');
@@ -36,7 +36,6 @@ function getServiceCategory(service) {
 
 function addReferralToSubmission(submission) {
   const category = getServiceCategory(submission.get('service'));
-  const candidateName = String(submission.get('name') ?? '').trim();
 
   if (
     !referralCode ||
@@ -47,7 +46,7 @@ function addReferralToSubmission(submission) {
     return null;
   }
 
-  // Reuse this receipt if the user retries on the same page.
+  // Keep the same receipt if the user retries while this page stays open.
   referralReceipt ??= crypto.randomUUID();
 
   submission.set('referral_receipt', referralReceipt);
@@ -57,8 +56,7 @@ function addReferralToSubmission(submission) {
   return {
     code: referralCode,
     category,
-    receiptId: referralReceipt,
-    candidateName
+    receipt: referralReceipt
   };
 }
 
@@ -73,7 +71,7 @@ async function savePendingReferral(referral) {
   });
 
   if (!response.ok) {
-    throw new Error(`Referral request failed (${response.status}).`);
+    throw new Error(Referral request failed (${response.status}).);
   }
 }
 
@@ -81,7 +79,6 @@ registrationForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
   const details = new FormData(registrationForm);
-
   review.textContent = [
     details.get('name'),
     details.get('service'),
@@ -91,7 +88,6 @@ registrationForm.addEventListener('submit', (event) => {
   ].join(' · ');
 
   if (title) title.textContent = 'Review and pay';
-
   registrationForm.hidden = true;
   paymentSection.hidden = false;
   payButton.focus();
@@ -102,7 +98,6 @@ editButton.addEventListener('click', () => {
   registrationForm.hidden = false;
 
   if (title) title.textContent = 'Your details';
-
   registrationForm.elements.name.focus();
 });
 
@@ -123,7 +118,7 @@ referenceForm.addEventListener('submit', async (event) => {
     const utr = referenceForm.elements.utr.value.trim();
     submission.set('utr', utr);
 
-    // Send the same receipt with the registration and the referral.
+    // Include the referral receipt with the original registration and UTR.
     const referral = addReferralToSubmission(submission);
 
     const response = await fetch(registrationForm.action, {
@@ -134,14 +129,12 @@ referenceForm.addEventListener('submit', async (event) => {
 
     if (!response.ok) {
       const result = await response.json().catch(() => null);
-
       const fieldErrors = Array.isArray(result?.errors)
         ? result.errors
             .map((error) => {
               if (!error?.message) return '';
-
               return error.field
-                ? `${error.field}: ${error.message}`
+                ? ${error.field}: ${error.message}
                 : error.message;
             })
             .filter(Boolean)
@@ -155,7 +148,7 @@ referenceForm.addEventListener('submit', async (event) => {
         || 'Open DevTools → Network → mzerwqqk → Response for details.';
 
       paymentResult.textContent =
-        `Submission failed (${response.status}). ${reason} ` +
+        Submission failed (${response.status}). ${reason}  +
         'Keep your UTR and do not pay again.';
       return;
     }
@@ -168,19 +161,17 @@ referenceForm.addEventListener('submit', async (event) => {
 
     paymentResult.textContent = successMessage;
 
-    // Save the pending referral after the registration request succeeds.
+    // Create a pending dashboard entry only after registration succeeds.
     if (referral) {
       try {
         await savePendingReferral(referral);
-
         paymentResult.textContent =
-          `${successMessage} Referral receipt: ${referral.receiptId}.`;
+          ${successMessage} Referral receipt: ${referral.receipt}.;
       } catch (error) {
         console.error(error);
-
         paymentResult.textContent =
-          `${successMessage} Referral tracking could not be confirmed. ` +
-          `Keep referral receipt ${referral.receiptId} and your UTR. Do not pay again.`;
+          ${successMessage} Referral tracking could not be confirmed.  +
+          Keep referral receipt ${referral.receipt} and your UTR. Do not pay again.;
       }
     }
   } catch {
@@ -190,3 +181,4 @@ referenceForm.addEventListener('submit', async (event) => {
     submitButton.disabled = submitted;
   }
 });
+ye lo registration form ka js code hai check karo and tumare hissad se modify kar do
